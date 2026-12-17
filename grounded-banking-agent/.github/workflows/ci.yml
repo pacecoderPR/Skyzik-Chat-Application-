@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install core dependencies
+        run: pip install pydantic numpy pytest
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Eval gate
+        run: PYTHONPATH=src python evals/run_evals.py

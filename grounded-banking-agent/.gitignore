@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets — NEVER commit real keys. .env.example is the committed template.
+.env
+
+# Runtime output
+traces/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

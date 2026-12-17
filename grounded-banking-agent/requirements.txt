@@ -1,0 +1,13 @@
+# Core
+pydantic>=2.5
+numpy>=1.24
+
+# Retrieval (sparse is a self-contained numpy BM25; this powers the dense side)
+sentence-transformers>=2.6   # local MiniLM embeddings; optional — retrieval degrades to BM25-only if absent
+
+# LLM providers (OpenAI-compatible client used for both Groq and Gemini)
+openai>=1.30
+
+# Tooling
+pytest>=7.4
+python-dotenv>=1.0
